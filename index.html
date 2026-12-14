@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREVENTIVA SESI | SENAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ============ TEMA CLARO — único tema ============ */
+    --bg: #E5E8EC;              /* laterais externas — cinza um pouco mais escuro */
+    --panel: #FFFFFF;
+    --panel-2: #F3F5F8;
+    --panel-3: #EAEEF3;
+    --input: #FFFFFF;
+    --border: #DCE2EA;
+    --border-soft: #EBEFF4;
+    --text: #111827;
+    --text-soft: #4B5563;
+    --muted: #7B8794;
+    --accent: #111827;          /* cor principal agora é preta */
+    --accent-hover: #000000;
+    --accent-soft: rgba(17, 24, 39, 0.08);
+    --accent-ring: rgba(17, 24, 39, 0.18);
+    --success: #16A34A;
+    --success-hover: #15803D;
+    --warn: #F59E0B;
+    --warn-hover: #FBBF24;
+    --danger: #DC2626;
+    --danger-hover: #B91C1C;
+    --shadow-sm: 0 1px 2px rgba(17,24,39,0.06);
+    --shadow-md: 0 4px 14px rgba(17,24,39,0.08);
+    --shadow-lg: 0 16px 40px rgba(17,24,39,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border); border-radius: 8px;
+    border: 2px solid transparent; background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: padding-box; }
+
+  .container {
+    max-width: 1700px; margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 18px; flex-wrap: wrap; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--success);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, var(--shadow-sm);
+  }
+  h1 {
+    font-size: 1.05rem; font-weight: 800; color: var(--text);
+    letter-spacing: -0.01em; line-height: 1.2;
+    text-transform: uppercase;
+  }
+  h1 .sep { color: var(--muted); font-weight: 500; }
+  .brand-sub {
+    display: block; font-size: 0.7rem; color: var(--muted);
+    font-weight: 500; margin-top: 3px;
+    text-transform: none; letter-spacing: 0.01em;
+  }
+  .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ============ BOTÕES ============ */
+  button {
+    font-family: inherit;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    padding: 7px 13px;
+    border-radius: var(--radius-sm); cursor: pointer;
+    font-weight: 600; font-size: 0.8rem;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset;
+  }
+  button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  button.secondary {
+    background: var(--panel-2); color: var(--text-soft);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  button.secondary:hover { background: var(--panel-3); color: var(--text); border-color: var(--border); }
+
+  button.danger {
+    background: transparent; color: var(--danger);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  button.danger:hover { background: rgba(220,38,38,0.08); border-color: var(--danger); color: var(--danger-hover); }
+
+  button.success {
+    background: var(--success); color: #fff;
+    border-color: var(--success);
+  }
+  button.success:hover { background: var(--success-hover); border-color: var(--success-hover); }
+
+  button.warn {
+    background: var(--warn); color: #1F2937;
+    border-color: var(--warn);
+  }
+  button.warn:hover { background: var(--warn-hover); border-color: var(--warn-hover); }
+
+  button.black {
+    background: #111827; color: #fff;
+    border: 1px solid #111827;
+  }
+  button.black:hover { background: #000; border-color: #000; }
+
+  button.block { width: 100%; }
+  .btn-row { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+
+  button svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ============ LAYOUT ============ */
+  .layout {
+    display: grid;
+    grid-template-columns: 290px 1fr 1fr;
+    gap: 14px;
+    height: calc(100vh - 160px);
+    min-height: 600px;
+  }
+  @media (max-width: 1200px) {
+    .layout { grid-template-columns: 1fr; height: auto; }
+    .panel { max-height: 540px; }
+  }
+
+  .panel {
+    background: var(--panel-2);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel h2 {
+    font-size: 0.7rem; color: var(--muted);
+    font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    margin-bottom: 12px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px;
+  }
+  .panel h2 .title { display: flex; align-items: center; gap: 8px; }
+  .panel h2 .title::before {
+    content: ''; width: 3px; height: 13px; border-radius: 1px;
+    background: var(--accent);
+  }
+
+  /* ============ TABS ============ */
+  .tabs {
+    display: flex; gap: 2px; margin-bottom: 12px;
+    background: var(--panel-3); padding: 3px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+  }
+  .tab {
+    flex: 1; padding: 7px; text-align: center; cursor: pointer;
+    border-radius: var(--radius-xs); font-size: 0.75rem; font-weight: 600;
+    color: var(--muted); transition: all 0.15s; border: none;
+    background: transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: none;
+  }
+  .tab:hover:not(.active) { color: var(--text); background: var(--panel); }
+  .tab.active {
+    background: var(--panel); color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .tab svg { width: 13px; height: 13px; }
+
+  /* ============ FORM ============ */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block; font-size: 0.7rem; color: var(--text-soft);
+    margin-bottom: 5px; font-weight: 600; letter-spacing: 0.01em;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%; background: var(--input); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-xs);
+    padding: 8px 11px; font-size: 0.82rem; outline: none;
+    font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:hover, .field textarea:hover, .field select:hover { border-color: var(--muted); }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .field textarea {
+    resize: vertical; min-height: 52px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  }
+  .field .hint { font-size: 0.66rem; color: var(--muted); margin-top: 4px; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ============ EDITOR CODE ============ */
+  textarea.code {
+    width: 100%; flex: 1; resize: none;
+    background: var(--input); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; line-height: 1.7; outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.code:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  /* ============ LISTA ============ */
+  .script-list { overflow-y: auto; flex: 1; padding-right: 2px; }
+  .script-item {
+    padding: 10px 12px; margin-bottom: 4px; border-radius: var(--radius-sm);
+    background: transparent; cursor: pointer;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    transition: background 0.12s, border-color 0.12s;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .script-item:hover { background: var(--panel); }
+  .script-item.active {
+    background: var(--panel);
+    border-left-color: var(--accent);
+    border-top-color: var(--border-soft);
+    border-right-color: var(--border-soft);
+    border-bottom-color: var(--border-soft);
+  }
+  .script-item .name { flex: 1; overflow: hidden; }
+  .script-item .name-title {
+    font-weight: 600; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 0.82rem;
+  }
+  .script-item .tag {
+    font-size: 0.66rem; color: var(--muted); margin-top: 3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .script-item .actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.12s; }
+  .script-item:hover .actions, .script-item.active .actions { opacity: 1; }
+  .script-item .icon-btn {
+    background: transparent; padding: 4px 6px; font-size: 0.75rem;
+    color: var(--muted); cursor: pointer; border-radius: 5px;
+    border: none; box-shadow: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .script-item .icon-btn svg { width: 13px; height: 13px; }
+  .script-item .icon-btn:hover { background: var(--panel-3); color: var(--text); }
+  .script-item .icon-btn.del:hover { color: var(--danger); }
+
+  /* ============ SEARCH ============ */
+  .search-box {
+    width: 100%; background: var(--input); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-xs);
+    padding: 8px 11px; font-size: 0.78rem; outline: none;
+    font-family: inherit; margin-bottom: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-box::placeholder { color: var(--muted); }
+
+  /* ============ PREVIEW ============ */
+  .preview {
+    flex: 1; overflow-y: auto;
+    background: var(--input); border-radius: var(--radius-sm);
+    padding: 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem; white-space: pre-wrap; word-break: break-word;
+    border: 1px solid var(--border); line-height: 1.75;
+    color: var(--text-soft);
+  }
+  .preview .key { color: #000; font-weight: 800; }
+
+  /* ============ CHIPS ============ */
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .chip {
+    background: var(--panel-3); color: var(--text-soft);
+    padding: 2px 9px; border-radius: 10px;
+    font-size: 0.66rem; font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; border: 1px solid var(--border-soft);
+  }
+  .chip.invalid {
+    background: rgba(220,38,38,0.1); color: var(--danger);
+    border-color: rgba(220,38,38,0.3);
+  }
+
+  /* ============ STATS ============ */
+  .stat {
+    display: flex; gap: 16px; font-size: 0.7rem; color: var(--muted);
+    margin-top: 10px; padding: 9px 12px;
+    background: var(--panel); border-radius: var(--radius-xs);
+    border: 1px solid var(--border-soft);
+  }
+  .stat b { color: var(--text); font-weight: 700; }
+
+  /* ============ BADGE ============ */
+  .badge {
+    background: var(--panel); color: var(--muted);
+    padding: 2px 8px; border-radius: 10px; font-size: 0.66rem;
+    font-weight: 700; border: 1px solid var(--border-soft);
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--panel); color: var(--text);
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    font-weight: 600; z-index: 1000;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--success);
+    min-width: 200px;
+    box-shadow: var(--shadow-md);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.error { border-left-color: var(--danger); }
+
+  /* ============ MODAL ============ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 2000;
+    animation: fadeIn 0.15s ease;
+  }
+  .modal-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal {
+    background: var(--panel); padding: 20px;
+    border-radius: var(--radius); max-width: 440px; width: 90%;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s cubic-bezier(.4,0,.2,1);
+  }
+  .modal h3 {
+    margin-bottom: 14px; color: var(--text);
+    font-size: 0.95rem; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal h3::before {
+    content: ''; width: 3px; height: 16px; border-radius: 1px;
+    background: var(--accent);
+  }
+  .modal input {
+    width: 100%; margin-bottom: 14px;
+    background: var(--input); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-xs);
+    padding: 9px 11px; font-size: 0.84rem; outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .modal input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .modal .btn-row { justify-content: flex-end; margin-top: 14px; }
+  .modal p { color: var(--text-soft); font-size: 0.84rem; line-height: 1.6; }
+  .modal p b { color: var(--text); }
+
+  /* ============ EMPTY ============ */
+  .empty {
+    color: var(--muted); font-size: 0.78rem; padding: 28px 12px;
+    text-align: center; line-height: 1.6;
+  }
+  .empty svg { width: 28px; height: 28px; opacity: 0.35; margin-bottom: 8px; display: block; margin-left: auto; margin-right: auto; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+      <h1>
+        PREVENTIVA <span class="sep">SESI | SENAI</span>
+        <span class="brand-sub">Gerenciamento de Scripts</span>
+      </h1>
+    </div>
+    <div class="header-actions">
+      <button class="black" onclick="exportAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar
+      </button>
+      <button class="success" onclick="document.getElementById('importFile').click()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Importar
+      </button>
+      <input type="file" id="importFile" hidden accept=".json" onchange="importAll(event)">
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============ LISTA ============ -->
+    <div class="panel">
+      <h2>
+        <span class="title">Scripts</span>
+        <span class="badge" id="countBadge">0</span>
+      </h2>
+      <input class="search-box" id="searchBox" placeholder="Buscar scripts..." oninput="render()">
+      <button class="success block" onclick="newScript()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Script
+      </button>
+      <div style="height:6px;"></div>
+      <button class="secondary block" onclick="duplicateCurrent()" id="dupBtn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Duplicar Atual
+      </button>
+      <div style="height:10px;"></div>
+      <div class="script-list" id="scriptList"></div>
+    </div>
+
+    <!-- ============ EDITOR ============ -->
+    <div class="panel">
+      <h2>
+        <span class="title">Editor <span id="editingName" style="color:var(--accent);font-weight:600;font-size:0.68rem;margin-left:4px;text-transform:none;letter-spacing:0;"></span></span>
+      </h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="form" onclick="switchTab('form')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Formulário
+        </button>
+        <button class="tab" data-tab="raw" onclick="switchTab('raw')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Texto Livre
+        </button>
+      </div>
+      <div id="tab-form" style="overflow-y:auto;flex:1;padding-right:4px;">
+        <div class="field">
+          <label>Equipamento</label>
+          <input id="f-equipamento" placeholder="Computadores educacionais">
+        </div>
+        <div class="field">
+          <label>Patrimônios (separados por vírgula)</label>
+          <textarea id="f-patrimonio" placeholder="1195200, 1195191, 1360797..." oninput="updateChips()"></textarea>
+          <div class="chips" id="patrimonioChips"></div>
+          <div class="hint" id="patCount"></div>
+        </div>
+        <div class="field">
+          <label>Nomenclatura</label>
+          <input id="f-prefixo" placeholder="ECFP510D" value="ECFP510D">
+          <div class="hint">Será concatenado com cada patrimônio automaticamente</div>
+        </div>
+        <div class="field">
+          <label>Nomenclatura (gerada/editável)</label>
+          <textarea id="f-nomenclatura" placeholder="ECFP510D1195200, ECFP510D..."></textarea>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="success" style="font-size:0.7rem;padding:6px 10px;" onclick="gerarNomenclatura()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Gerar nomenclatura + patrimônio
+            </button>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Último Update Antivírus</label>
+            <input id="f-antivirus" placeholder="21499">
+          </div>
+          <div class="field">
+            <label>Compilação Build Windows</label>
+            <input id="f-build" placeholder="26300">
+          </div>
+        </div>
+        <div class="field">
+          <label>Espaço em Disco / Local</label>
+          <input id="f-disco" placeholder="Disco 1 ou 0 e maior que 75 GB livres">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Drivers Faltantes</label>
+            <select id="f-drivers">
+              <option>Ok</option><option>Pendente</option><option>N/A</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Versão TPM</label>
+            <select id="f-tpm">
+              <option>2.0</option><option>1.2</option><option>Não possui</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Intune Ingressado</label>
+            <select id="f-intune"><option>Ok</option><option>Pendente</option><option>N/A</option></select>
+          </div>
+          <div class="field">
+            <label>Gerenciador Intune</label>
+            <select id="f-gerenciador"><option>Ok</option><option>Pendente</option><option>N/A</option></select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Domínio Intune</label>
+            <select id="f-dominio"><option>Ok</option><option>Pendente</option><option>N/A</option></select>
+          </div>
+          <div class="field">
+            <label>Conectividade</label>
+            <select id="f-conectividade"><option>Ok</option><option>Pendente</option><option>N/A</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>OBS</label>
+          <textarea id="f-obs" placeholder="Observações..."></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Colaborador</label>
+            <input id="f-colaborador" value="Fransisco Andriotta">
+          </div>
+          <div class="field">
+            <label>NIF</label>
+            <input id="f-nif" value="SN71289">
+          </div>
+        </div>
+        <div class="stat">
+          <span><b id="statPatrimonios">0</b> patrimônios</span>
+          <span><b id="statChars">0</b> caracteres</span>
+        </div>
+      </div>
+      <div id="tab-raw" style="display:none;flex:1;flex-direction:column;">
+        <textarea class="code" id="editor" placeholder="Cole ou digite o script aqui..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="success" onclick="saveScript()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Salvar
+        </button>
+        <button class="black" onclick="copyEditor()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+        <button class="danger" onclick="clearEditor()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Limpar
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ PREVIEW ============ -->
+    <div class="panel">
+      <h2><span class="title">Script Pronto</span></h2>
+      <div class="preview" id="preview">Nada para mostrar ainda...</div>
+      <div class="btn-row">
+        <button class="black" onclick="copyPreview()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Título</h3>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button class="secondary" onclick="closeModal()">Cancelar</button>
+      <button id="modalConfirm" onclick="confirmModal()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONSTANTES E ESTADO
+   ============================================================ */
+const STORAGE_KEY = 'preventivas_sesi_v5';
+const HISTORY_KEY = 'preventivas_history_sesi_v5';
+const MAX_HISTORY = 20;
+
+let scripts = [];
+let currentId = null;
+let activeTab = 'form';
+let modalCallback = null;
+let syncing = false;
+
+/* ============================================================
+   PERSISTÊNCIA
+   ============================================================ */
+function load() {
+  try { scripts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { scripts = []; }
+
+  if (scripts.length === 0) {
+    for (const key of ['preventivas_sesi_v4', 'preventivas_v3', 'preventivas_v2', 'preventivas_scripts_v1']) {
+      try {
+        const old = JSON.parse(localStorage.getItem(key)) || [];
+        if (old.length > 0) { scripts = old; persist(); break; }
+      } catch {}
+    }
+  }
+
+  if (scripts.length === 0) {
+    scripts.push({
+      id: Date.now(),
+      name: 'Modelo Educacional',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      data: {
+        equipamento: 'Computadores educacionais',
+        patrimonio: '1195200,1195191,1360797,1195153,1195150,1195159,1195143,1360796,1360797',
+        prefixo: 'ECFP510D',
+        nomenclatura: 'ECFP510D1195200, ECFP510D1360797, ECFP510D1195153, ECFP510D1195150, ECFP510D1195159, ECFP510D1195143, ECFP510D1360796, ECFP510D1360797, ECFP510D1195200',
+        antivirus: '21499',
+        build: '26300',
+        disco: 'Disco 1 ou 0 e maior que 75 GB livres',
+        drivers: 'Ok',
+        tpm: '2.0',
+        intune: 'Ok',
+        gerenciador: 'Ok',
+        dominio: 'Ok',
+        conectividade: 'Ok',
+        obs: '',
+        colaborador: 'Fransisco Andriotta',
+        nif: 'SN71289'
+      },
+      raw: null
+    });
+    persist();
+  }
+}
+function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(scripts)); }
+
+/* ============================================================
+   NORMALIZAÇÃO DE PATRIMÔNIOS
+   ============================================================ */
+/* Aceita vírgula, espaço, ponto-e-vírgula, tab, quebra de linha — tudo vira ", " */
+function normalizarPatrimonios(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .split(/[\s,;]+/)
+    .map(x => x.trim())
+    .filter(Boolean)
+    .join(', ');
+}
+
+/* ============================================================
+   TEMPLATE
+   ============================================================ */
+function buildTemplate(d) {
+  const patr = normalizarPatrimonios(d.patrimonio);
+  const linhas = [
+    `PREVENTIVA ESTAÇÃO DE TRABALHO EDUCACIONAL`,
+    ``,
+    `EQUIPAMENTO:  ${d.equipamento}`,
+    ``,
+    `PATRIMONIO: ${patr}`,
+    ``,
+    `NOMEMCLATURA: ${d.nomenclatura}`,
+    ``,
+    `ÚLTIMO UPDATE ANTIVÍRUS:  ${d.antivirus}`,
+    ``,
+    `COPILAÇÃO BUILD WINDOWS: ${d.build}`,
+    ``,
+    `ESPAÇO DISPONÍVEL EM DISCO E LOCAL DA INSTALAÇÃO:  ${d.disco}`,
+    ``,
+    `VERIFICAR DRIVERS FALTANTES E GENÉRICO: ${d.drivers}`,
+    ``,
+    `VERSÃO DO TPM:  ${d.tpm}`,
+    ``,
+    `INTUNE INGRESSADO: ${d.intune}`,
+    ``,
+    `GERENCIADOR DO INTUNE: ${d.gerenciador}`,
+    ``,
+    `DOMÍNIO INTUNE EDUCACIONAL: ${d.dominio}`,
+    ``,
+    `VERIFICAÇÃO DE CONECTIVIDADE:  ${d.conectividade}`,
+    ``,
+    `OBS:  ${d.obs || ''}`,
+    ``,
+    `Todos os testes foram acompanhados pelo colaborador: ${d.colaborador} NIF: ${d.nif} e realizados com êxito.`
+  ];
+  return linhas.join('\n');
+}
+
+/* ============================================================
+   RENDER LISTA
+   ============================================================ */
+function render() {
+  const list = document.getElementById('scriptList');
+  const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+  list.innerHTML = '';
+  const filtered = scripts.filter(s =>
+    !q || s.name.toLowerCase().includes(q) ||
+    (s.data?.patrimonio || '').toLowerCase().includes(q)
+  );
+  document.getElementById('countBadge').textContent = scripts.length;
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      Nenhum script ${q ? 'encontrado' : 'salvo'}
+    </div>`;
+    return;
+  }
+
+  filtered.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'script-item' + (s.id === currentId ? ' active' : '');
+    const patCount = normalizarPatrimonios(s.data?.patrimonio || '').split(',').filter(x => x.trim()).length;
+    div.innerHTML = `
+      <div class="name">
+        <div class="name-title">${escapeHtml(s.name)}</div>
+        <div class="tag">${patCount} patrimônios · ${new Date(s.updatedAt || s.createdAt).toLocaleDateString('pt-BR')}</div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" title="Duplicar" onclick="event.stopPropagation(); duplicateScript(${s.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button class="icon-btn del" title="Excluir" onclick="event.stopPropagation(); deleteScript(${s.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    `;
+    div.onclick = () => selectScript(s.id);
+    list.appendChild(div);
+  });
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============================================================
+   SELEÇÃO / CARREGAMENTO
+   ============================================================ */
+function selectScript(id) {
+  const s = scripts.find(x => x.id === id);
+  if (!s) return;
+  currentId = id;
+  document.getElementById('editingName').textContent = '· ' + s.name;
+  document.getElementById('dupBtn').disabled = false;
+
+  if (s.raw !== null && s.raw !== undefined) {
+    document.getElementById('editor').value = s.raw;
+    switchTab('raw');
+  } else {
+    fillForm(s.data || {});
+    switchTab('form');
+    updatePreview();
+  }
+  render();
+}
+
+function fillForm(d) {
+  syncing = true;
+  ['equipamento','patrimonio','prefixo','nomenclatura','antivirus','build','disco',
+   'drivers','tpm','intune','gerenciador','dominio','conectividade','obs','colaborador','nif']
+  .forEach(k => {
+    const el = document.getElementById('f-' + k);
+    if (el && d[k] !== undefined) el.value = d[k];
+  });
+  syncing = false;
+  updateChips();
+}
+
+function collectForm() {
+  const d = {};
+  ['equipamento','patrimonio','prefixo','nomenclatura','antivirus','build','disco',
+   'drivers','tpm','intune','gerenciador','dominio','conectividade','obs','colaborador','nif']
+  .forEach(k => {
+    const el = document.getElementById('f-' + k);
+    if (el) d[k] = el.value;
+  });
+  return d;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('tab-form').style.display = tab === 'form' ? 'block' : 'none';
+  document.getElementById('tab-raw').style.display = tab === 'raw' ? 'flex' : 'none';
+  if (tab === 'raw') {
+    const s = scripts.find(x => x.id === currentId);
+    if (s && (s.raw === null || s.raw === undefined)) {
+      document.getElementById('editor').value = buildTemplate(collectForm());
+    }
+  } else {
+    updatePreview();
+  }
+}
+
+/* ============================================================
+   PREVIEW
+   ============================================================ */
+function updatePreview() {
+  const preview = document.getElementById('preview');
+  let text;
+  if (activeTab === 'raw') text = document.getElementById('editor').value;
+  else text = buildTemplate(collectForm());
+  preview.innerHTML = escapeHtml(text).replace(
+    /^([A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9Ç\s]+:)/gm,
+    '<span class="key">$1</span>'
+  );
+  document.getElementById('statChars').textContent = text.length;
+}
+
+/* ============================================================
+   CHIPS DE PATRIMÔNIO
+   ============================================================ */
+function updateChips() {
+  if (syncing) return;
+  const elPatr = document.getElementById('f-patrimonio');
+  const raw = elPatr.value;
+  const items = normalizarPatrimonios(raw).split(',').map(x => x.trim()).filter(Boolean);
+  const chips = document.getElementById('patrimonioChips');
+  chips.innerHTML = items.map(p => {
+    const valid = /^\d{5,}$/.test(p);
+    return `<span class="chip ${valid ? '' : 'invalid'}">${escapeHtml(p)}</span>`;
+  }).join('');
+  document.getElementById('patCount').textContent = `${items.length} patrimônio(s)`;
+  document.getElementById('statPatrimonios').textContent = items.length;
+  if (activeTab === 'form') updatePreview();
+}
+
+function gerarNomenclatura() {
+  const prefixo = document.getElementById('f-prefixo').value.trim() || 'ECFP510D';
+  const raw = document.getElementById('f-patrimonio').value;
+  const items = normalizarPatrimonios(raw).split(',').map(x => x.trim()).filter(Boolean);
+  if (items.length === 0) return toast('Adicione patrimônios primeiro', true);
+  document.getElementById('f-nomenclatura').value = items.map(p => prefixo + p).join(', ');
+  updatePreview();
+  toast('Nomenclatura gerada');
+}
+
+/* ============================================================
+   AÇÕES CRUD
+   ============================================================ */
+function newScript() {
+  openModal('Novo Script', `<input id="modalInput" placeholder="Nome do script" value="Novo Script ${new Date().toLocaleDateString('pt-BR')}">`, () => {
+    const name = document.getElementById('modalInput').value.trim();
+    if (!name) return;
+    const s = {
+      id: Date.now(), name,
+      createdAt: Date.now(), updatedAt: Date.now(),
+      data: {
+        equipamento: 'Computadores educacionais',
+        patrimonio: '', prefixo: 'ECFP510D', nomenclatura: '',
+        antivirus: '', build: '', disco: 'Disco 1 ou 0 e maior que 75 GB livres',
+        drivers: 'Ok', tpm: '2.0', intune: 'Ok', gerenciador: 'Ok',
+        dominio: 'Ok', conectividade: 'Ok', obs: '',
+        colaborador: 'Fransisco Andriotta', nif: 'SN71289'
+      },
+      raw: null
+    };
+    scripts.push(s);
+    persist();
+    currentId = s.id;
+    render();
+    selectScript(s.id);
+    toast('Script criado');
+  });
+}
+
+function saveScript() {
+  if (currentId === null) return newScript();
+  const s = scripts.find(x => x.id === currentId);
+  if (!s) return;
+  if (activeTab === 'raw') {
+    s.raw = document.getElementById('editor').value;
+  } else {
+    s.data = collectForm();
+    // normaliza patrimônios antes de salvar
+    s.data.patrimonio = normalizarPatrimonios(s.data.patrimonio);
+    s.raw = null;
+  }
+  s.updatedAt = Date.now();
+  persist();
+  render();
+  updatePreview();
+  addHistory('save', s.name);
+  toast('Salvo com sucesso');
+}
+
+function deleteScript(id) {
+  const s = scripts.find(x => x.id === id);
+  if (!s) return;
+  openModal('Excluir Script', `<p>Excluir "<b>${escapeHtml(s.name)}</b>"?</p>`, () => {
+    scripts = scripts.filter(x => x.id !== id);
+    if (currentId === id) {
+      currentId = null;
+      document.getElementById('editor').value = '';
+      document.getElementById('editingName').textContent = '';
+      document.getElementById('preview').textContent = 'Nada para mostrar ainda...';
+      document.getElementById('dupBtn').disabled = true;
+    }
+    persist(); render(); toast('Excluído');
+  });
+}
+
+function duplicateScript(id) {
+  const s = scripts.find(x => x.id === id);
+  if (!s) return;
+  const copy = {
+    id: Date.now(),
+    name: s.name + ' (cópia)',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    data: JSON.parse(JSON.stringify(s.data || {})),
+    raw: s.raw
+  };
+  scripts.push(copy);
+  persist(); render();
+  selectScript(copy.id);
+  toast('Duplicado');
+}
+
+function duplicateCurrent() {
+  if (currentId === null) return;
+  duplicateScript(currentId);
+}
+
+function clearEditor() {
+  openModal('Limpar', '<p>Limpar o conteúdo atual?</p>', () => {
+    if (activeTab === 'raw') {
+      document.getElementById('editor').value = '';
+    } else {
+      ['patrimonio','nomenclatura','antivirus','build','obs'].forEach(k => {
+        const el = document.getElementById('f-' + k);
+        if (el) el.value = '';
+      });
+      updateChips();
+    }
+    updatePreview();
+    toast('Limpo');
+  });
+}
+
+/* ============================================================
+   COPIAR
+   ============================================================ */
+function copyEditor() {
+  let text;
+  if (activeTab === 'raw') text = document.getElementById('editor').value;
+  else text = buildTemplate(collectForm());
+  copyToClipboard(text);
+}
+function copyPreview() {
+  const preview = document.getElementById('preview').textContent;
+  copyToClipboard(preview);
+}
+
+function copyToClipboard(text) {
+  if (!text) return toast('Nada para copiar', true);
+  navigator.clipboard.writeText(text).then(
+    () => { toast('Copiado'); addHistory('copy', ''); },
+    () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      toast('Copiado');
+    }
+  );
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openModal(title, body, cb, confirmLabel = 'Confirmar') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalConfirm').textContent = confirmLabel;
+  modalCallback = cb;
+  document.getElementById('modalOverlay').classList.add('show');
+  setTimeout(() => {
+    const inp = document.getElementById('modalInput');
+    if (inp) { inp.focus(); inp.select(); }
+  }, 60);
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  modalCallback = null;
+}
+function confirmModal() {
+  if (modalCallback) modalCallback();
+  closeModal();
+}
+
+/* ============================================================
+   HISTÓRICO
+   ============================================================ */
+function addHistory(action, name) {
+  try {
+    let h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    h.unshift({ action, name, ts: Date.now() });
+    h = h.slice(0, MAX_HISTORY);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+  } catch {}
+}
+
+/* ============================================================
+   EXPORTAR / IMPORTAR
+   ============================================================ */
+function exportAll() {
+  const blob = new Blob([JSON.stringify(scripts, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'preventivas_sesi_senai_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Backup exportado');
+}
+
+function importAll(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('Formato inválido');
+      openModal('Importar', `<p>Importar <b>${data.length}</b> script(s)? Os atuais serão mantidos.</p>`, () => {
+        data.forEach(s => {
+          scripts.push({
+            id: Date.now() + Math.random(),
+            name: s.name || 'Importado',
+            createdAt: s.createdAt || Date.now(),
+            updatedAt: s.updatedAt || Date.now(),
+            data: s.data || {
+              equipamento: '', patrimonio: '', prefixo: 'ECFP510D',
+              nomenclatura: '', antivirus: '', build: '', disco: '',
+              drivers: 'Ok', tpm: '2.0', intune: 'Ok', gerenciador: 'Ok',
+              dominio: 'Ok', conectividade: 'Ok', obs: '',
+              colaborador: 'Fransisco Andriotta', nif: 'SN71289'
+            },
+            raw: s.raw !== undefined ? s.raw : null
+          });
+        });
+        persist(); render(); toast('Importado');
+      });
+    } catch (err) {
+      toast('Erro: ' + err.message, true);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(msg, err = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('error', err);
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+['equipamento','patrimonio','prefixo','nomenclatura','antivirus','build','disco',
+ 'drivers','tpm','intune','gerenciador','dominio','conectividade','obs','colaborador','nif']
+.forEach(k => {
+  const el = document.getElementById('f-' + k);
+  if (el) el.addEventListener('input', () => {
+    if (activeTab === 'form') updatePreview();
+  });
+});
+document.getElementById('editor').addEventListener('input', updatePreview);
+
+/* Colar patrimônios: normaliza automaticamente para ", " na horizontal */
+const patrEl = document.getElementById('f-patrimonio');
+patrEl.addEventListener('paste', (e) => {
+  const txt = (e.clipboardData || window.clipboardData).getData('text');
+  if (txt != null) {
+    e.preventDefault();
+    const norm = normalizarPatrimonios(txt);
+    // insere no cursor (ou substitui se houver seleção)
+    const start = patrEl.selectionStart || 0;
+    const end = patrEl.selectionEnd || 0;
+    const before = patrEl.value.slice(0, start);
+    const after = patrEl.value.slice(end);
+    const sep = (before && !/[\s,;]$/.test(before) && norm) ? ', ' : '';
+    patrEl.value = before + sep + norm + after;
+    // recoloca cursor ao final do texto colado
+    const pos = (before + sep + norm).length;
+    patrEl.setSelectionRange(pos, pos);
+    updateChips();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveScript(); }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'C') { e.preventDefault(); copyEditor(); }
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && document.getElementById('modalOverlay').classList.contains('show')) {
+    if (document.activeElement.id === 'modalInput') confirmModal();
+  }
+});
+
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+load();
+render();
+if (scripts.length > 0) selectScript(scripts[0].id);
+</script>
+</body>
+</html>
