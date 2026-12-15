@@ -96,17 +96,11 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-synthesis: none;
+    text-align: center;
   }
   h1 .preventiva { color: var(--success); }   /* PREVENTIVA em azul do sistema */
   h1 .sep { color: var(--danger); font-weight: 700; }  /* SESI | SENAI em vermelho */
-  .brand-sub {
-    display: block; font-size: 0.7rem; color: var(--muted);
-    font-weight: 500; margin-top: 4px;
-    text-transform: none; letter-spacing: 0.01em;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
+  h1 .sesi-senai { font-weight: 800; }  /* SESI E SENAI em negrito */
   .header-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
   /* ============ BOTÕES ============ */
@@ -140,11 +134,11 @@
   button.secondary:hover { background: var(--panel-3); color: var(--text); border-color: var(--border); }
 
   button.danger {
-    background: transparent; color: var(--danger);
-    border: 1px solid var(--border);
-    box-shadow: none;
+    background: var(--danger); color: #fff;
+    border: 1px solid var(--danger);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 3px 10px rgba(220,38,38,0.30);
   }
-  button.danger:hover { background: rgba(220,38,38,0.08); border-color: var(--danger); color: var(--danger-hover); }
+  button.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); color: #fff; }
 
   button.success {
     background: var(--success); color: #fff;
@@ -499,8 +493,7 @@
         </svg>
       </div>
       <h1>
-        <span class="preventiva">PREVENTIVA</span> <span class="sep">SESI | SENAI</span>
-        <span class="brand-sub">Gerenciamento de Scripts</span>
+        <span class="preventiva">PREVENTIVA</span> <span class="sep sesi-senai">SESI | SENAI</span>
       </h1>
     </div>
     <div class="header-actions">
